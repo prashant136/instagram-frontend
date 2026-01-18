@@ -1,3 +1,6 @@
+import { Heart, MessageCircle, Send } from "lucide-react";
+import { useState } from "react";
+
 type Post = {
   username: string;
   avatar: string;
@@ -7,6 +10,8 @@ type Post = {
 };
 
 export function PostCard({ post }: { post: Post }) {
+  const [liked, setLiked] = useState(false);
+
   return (
     <article className="border rounded-md bg-white">
       {/* Header */}
@@ -27,12 +32,25 @@ export function PostCard({ post }: { post: Post }) {
       />
 
       {/* Actions */}
-      <div className="px-4 py-2 flex gap-4">
-        ❤️ 💬 📤
+      <div className="px-4 py-2 flex items-center gap-4">
+        <button className="hover:opacity-60 transition" onClick={() => setLiked(prev => !prev)}>
+          <Heart
+            className={`w-6 h-6 ${liked ? "fill-red-500 text-red-500" : ""
+              }`}
+          />
+        </button>
+
+        <button className="hover:opacity-60 transition">
+          <MessageCircle className="w-6 h-6" />
+        </button>
+
+        <button className="hover:opacity-60 transition">
+          <Send className="w-6 h-6" />
+        </button>
       </div>
 
       {/* Meta */}
-      <div className="px-4 pb-4 text-sm">
+      <div className="px-4 pb-4 text-sm space-y-1">
         <p className="font-semibold">{post.likes} likes</p>
         <p>
           <span className="font-semibold">{post.username}</span>{" "}

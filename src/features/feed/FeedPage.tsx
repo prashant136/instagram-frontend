@@ -20,7 +20,7 @@ import { PostCard } from "./components/PostCard";
 import { PostSkeleton } from "./components/PostSkeleton";
 import { dummyFeed } from "./dummyFeed";
 
-export function HomePage() {
+export function FeedPage() {
   const isLoading = false;
 
   return (
